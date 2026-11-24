@@ -154,6 +154,26 @@ function initBoot() {
   const hero = $('.hero');
   const boot = $('#boot');
   let activeIntro = null;
+  let waitingForStyles = false;
+
+  const stylesReady = () => {
+    if (document.readyState === 'complete') return true;
+    const link = $('link[rel="stylesheet"]');
+    return !link || !!link.sheet;
+  };
+
+  const releaseBoot = () => {
+    // Never uncover the page before the overlay/page stylesheet has applied.
+    if (!stylesReady()) {
+      if (!waitingForStyles) {
+        waitingForStyles = true;
+        window.addEventListener('load', releaseBoot, { once: true });
+      }
+      return;
+    }
+    document.documentElement.classList.remove('intro-boot-pending');
+    if (boot) boot.remove();
+  };
 
   const releaseImmediate = () => {
     window.__introActive = false;
@@ -162,7 +182,7 @@ function initBoot() {
     document.documentElement.classList.remove('intro-locked');
     document.body.classList.add('is-ready', 'hero-stage-1', 'hero-stage-2', 'hero-stage-3');
     revealHero();
-    if (boot) boot.remove();
+    releaseBoot();
   };
 
   const launchIntro = () => {
@@ -175,30 +195,39 @@ function initBoot() {
     document.body.classList.add('hero-pending');
     $$('.hero [data-reveal]').forEach((el) => el.classList.remove('is-inview'));
 
-    activeIntro = mountBlackHoleIntro({
-      onStage1: () => {
-        document.body.classList.add('hero-stage-1');
-      },
-      onStage2: () => {
-        document.body.classList.add('hero-stage-2');
-        $$('.hero-eyebrow [data-reveal], .hero-id[data-reveal]').forEach((el) => {
-          el.classList.add('is-inview');
-        });
-      },
-      onStage3: () => {
-        document.body.classList.add('is-ready', 'hero-stage-3');
-        $$('.hero-lede[data-reveal], .hero-actions[data-reveal], .scroll-cue[data-reveal]').forEach((el) => {
-          el.classList.add('is-inview');
-        });
-      },
-      onComplete: () => {
-        activeIntro = null;
-        markIntroSeen();
-        window.__introActive = false;
-        window.__introDone = true;
-        document.body.classList.remove('hero-pending');
-      },
-    });
+    try {
+      activeIntro = mountBlackHoleIntro({
+        onReady: releaseBoot,
+        onStage1: () => {
+          document.body.classList.add('hero-stage-1');
+        },
+        onStage2: () => {
+          document.body.classList.add('hero-stage-2');
+          $$('.hero-eyebrow [data-reveal], .hero-id[data-reveal]').forEach((el) => {
+            el.classList.add('is-inview');
+          });
+        },
+        onStage3: () => {
+          document.body.classList.add('is-ready', 'hero-stage-3');
+          $$('.hero-lede[data-reveal], .hero-actions[data-reveal], .scroll-cue[data-reveal]').forEach((el) => {
+            el.classList.add('is-inview');
+          });
+        },
+        onComplete: () => {
+          activeIntro = null;
+          markIntroSeen();
+          window.__introActive = false;
+          window.__introDone = true;
+          document.body.classList.remove('hero-pending');
+          releaseBoot();
+        },
+      });
+    } catch {
+      const orphan = $('#bh-intro');
+      if (orphan) orphan.remove();
+      activeIntro = null;
+      releaseImmediate();
+    }
   };
 
   window.replayIntro = function replayIntro() {
@@ -220,7 +249,13 @@ function initBoot() {
     return;
   }
 
-  if (boot) boot.remove();
+  // The inline failsafe already handed the page over; do not cover visible
+  // content with a late intro after a bootstrap failure.
+  if (document.documentElement.classList.contains('js-failsafe')) {
+    releaseImmediate();
+    return;
+  }
+
   launchIntro();
 }
 

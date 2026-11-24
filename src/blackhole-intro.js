@@ -441,6 +441,7 @@ export function mountBlackHoleIntro(callbacks = {}) {
   let lastTimestamp = performance.now();
   let rafId = null;
   let destroyed = false;
+  let readySignalled = false;
 
   // Singularity Crossing transition state
   let isExiting = false;
@@ -728,6 +729,12 @@ export function mountBlackHoleIntro(callbacks = {}) {
       gl = null;
     }
 
+    // Never leave the first-paint surface behind if the loop never produced a frame.
+    if (!readySignalled) {
+      readySignalled = true;
+      if (callbacks.onReady) callbacks.onReady();
+    }
+
     document.documentElement.classList.remove('intro-locked');
     document.body.classList.remove('intro-locked');
     overlay.remove();
@@ -965,6 +972,14 @@ export function mountBlackHoleIntro(callbacks = {}) {
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     } else if (ctx2d) {
       render2D(introElapsed, starFade, holeReveal, camDist);
+    }
+
+    if (!readySignalled) {
+      readySignalled = true;
+      // Queue past the painted frame so the first-paint surface never uncovers a blank canvas.
+      requestAnimationFrame(() => {
+        if (!destroyed && callbacks.onReady) callbacks.onReady();
+      });
     }
 
     rafId = requestAnimationFrame(tick);
