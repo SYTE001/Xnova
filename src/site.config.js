@@ -46,11 +46,20 @@ export const SITE_CONFIG = {
       isLive: true
     },
     {
-      id: "project-02",
-      title: "Project 02",
-      status: "Coming Soon",
-      summary: "Orbital mission slot currently in exploratory research and interface development.",
-      isLive: false
+      id: "gmusic",
+      title: "GMusic",
+      status: "Active Mission // Featured",
+      category: "Offline-First Music Player",
+      summary: "An offline-first personal music player designed around music ownership, synchronized lyrics, and a seamless listening experience across web and desktop.",
+      role: "Product Design & Full-Stack Development",
+      focus: "Local-first architecture, music playback, synchronized lyrics, and user experience",
+      platform: "Web, PWA & Windows Desktop",
+      tags: ["React", "TypeScript", "Tailwind CSS", "Zustand", "IndexedDB", "Tauri"],
+      liveUrl: "https://gmusic-tawny.vercel.app/",
+      caseStudyUrl: "/gmusic.html",
+      previewImage: "/src/assets/gmusic-library.webp",
+      previewAlt: "GMusic library with imported tracks, a playlist sidebar, and playback controls",
+      isLive: true
     },
     {
       id: "project-03",

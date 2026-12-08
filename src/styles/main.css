@@ -1308,11 +1308,43 @@ body.is-ready .hero-rail {
   padding-top: 0.5rem;
 }
 
-/* Incoming slots */
-.slot-grid {
+.card-gmusic {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(1rem, 2.4vw, 1.6rem);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  border: 2px solid var(--ink);
+  background: var(--paper-lift);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-gmusic-figure {
+  min-width: 0;
+  margin: clamp(1rem, 3vw, 2.4rem);
+  margin-inline-start: 0;
+  border: 2px solid var(--ink);
+}
+
+.card-gmusic-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .card-gmusic {
+    grid-template-columns: 1fr;
+  }
+
+  .card-gmusic-figure {
+    margin-inline: clamp(1.4rem, 3vw, 2.4rem);
+    margin-top: 0;
+  }
+}
+
+/* Incoming slot */
+.work-grid > .slot {
+  justify-self: end;
+  width: min(100%, 32rem);
 }
 
 .slot {
@@ -2162,7 +2194,6 @@ html:not(.js) .back-to-top {
     max-height: 340px;
   }
 
-  .slot-grid,
   .stack-grid {
     grid-template-columns: 1fr;
   }
@@ -2275,7 +2306,7 @@ html:not(.js) .back-to-top {
 
 
 /* --------------------------------------------------------------------------
-   12.5. Case Study Page Styles (agency-os.html)
+   12.5. Case Study Page Styles
    -------------------------------------------------------------------------- */
 .cs-page-wrap {
   padding: calc(var(--header-h) + clamp(2rem, 5vw, 4.5rem)) 0 4rem;
@@ -2506,6 +2537,66 @@ html:not(.js) .back-to-top {
   flex-wrap: wrap;
   gap: 0.5rem;
   border-top: 1px solid #333333;
+}
+
+.cs-gmusic .cs-sec-title {
+  overflow-wrap: anywhere;
+}
+
+.cs-gmusic .cs-section-block {
+  border-top: 2px solid var(--ink);
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.gmusic-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: start;
+}
+
+.gmusic-gallery .cs-preview-showcase {
+  margin: 0;
+}
+
+.gmusic-gallery .gmusic-gallery-lead {
+  grid-column: 1 / -1;
+}
+
+.gmusic-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0.5rem clamp(1rem, 4vw, 3rem);
+  padding-block: 1.15rem;
+  border-bottom: var(--hairline);
+}
+
+.gmusic-detail h3 {
+  font-size: 1.05rem;
+}
+
+.gmusic-detail p {
+  margin: 0;
+}
+
+@media (max-width: 680px) {
+  .gmusic-gallery,
+  .gmusic-detail {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1000px) {
+  html:not(.js) .cs-gmusic .nav-links {
+    gap: 0.5rem 0.75rem;
+  }
+
+  html:not(.js) .cs-gmusic .nav-links a {
+    font: inherit;
+    font-size: 0.75rem;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* FIG 1.0 — Custom Transformation Map Visual */
@@ -3259,6 +3350,10 @@ html:not(.js) .back-to-top {
   /* Case Study Specific Mobile Adjustments */
   .cs-page-wrap {
     padding: 1.5rem 0 3rem;
+  }
+
+  .cs-gmusic .cs-page-wrap {
+    padding-top: calc(var(--header-h) + 1.5rem);
   }
 
   .cs-container {

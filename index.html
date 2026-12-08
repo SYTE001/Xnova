@@ -187,6 +187,7 @@
         <div class="ticker-unit">
           <span>Selected Work</span><span class="ticker-star">✦</span>
           <span>Agency OS</span><span class="ticker-star">✦</span>
+          <span>GMusic</span><span class="ticker-star">✦</span>
           <span>Web Design</span><span class="ticker-star">✦</span>
           <span>Frontend Development</span><span class="ticker-star">✦</span>
           <span>Responsive Layouts</span><span class="ticker-star">✦</span>
@@ -195,6 +196,7 @@
         <div class="ticker-unit">
           <span>Selected Work</span><span class="ticker-star">✦</span>
           <span>Agency OS</span><span class="ticker-star">✦</span>
+          <span>GMusic</span><span class="ticker-star">✦</span>
           <span>Web Design</span><span class="ticker-star">✦</span>
           <span>Frontend Development</span><span class="ticker-star">✦</span>
           <span>Responsive Layouts</span><span class="ticker-star">✦</span>
@@ -280,32 +282,58 @@
             </div>
           </article>
 
-          <!-- Incoming slots -->
-          <div class="slot-grid" data-stagger="90">
-            <article class="slot" aria-labelledby="slot-02-title" data-reveal="up">
-              <span class="slot-pill">Orbital Slot // 02</span>
-              <h3 id="slot-02-title" class="slot-title">Coming Soon</h3>
-              <p class="slot-desc">
-                Undergoing interface wireframing, layout architecture, and user workflow mapping. Quiet orbital position reserved.
+          <!-- Featured Mission 02: GMusic -->
+          <article class="card-gmusic" aria-labelledby="project-title-gmusic" data-reveal="up">
+            <div class="card-featured-body">
+              <span class="kicker">Offline-First Music Player</span>
+              <h3 id="project-title-gmusic" class="card-featured-title"><a href="/gmusic.html">GMusic</a></h3>
+              <p class="card-featured-desc">
+                An offline-first personal music player designed around music ownership, synchronized lyrics, and a seamless listening experience across web and desktop.
               </p>
-              <div class="slot-footer">
-                <span class="slot-status"><span class="slot-key">Status:</span> In Development</span>
-                <span class="slot-note">Non-interactive</span>
+              <dl class="spec-list">
+                <div class="spec-row">
+                  <dt>Role</dt>
+                  <dd>Product Design &amp; Full-Stack Development</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Focus</dt>
+                  <dd>Local-first architecture, music playback, synchronized lyrics, and user experience</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Platform</dt>
+                  <dd>Web, PWA &amp; Windows Desktop</dd>
+                </div>
+              </dl>
+              <ul class="tag-list" aria-label="Technology stack">
+                <li class="tag">React</li>
+                <li class="tag">TypeScript</li>
+                <li class="tag">Tailwind CSS</li>
+                <li class="tag">Zustand</li>
+                <li class="tag">IndexedDB</li>
+                <li class="tag">Tauri</li>
+              </ul>
+              <div class="card-actions">
+                <a href="/gmusic.html" class="btn btn-ink">Explore Case Study →</a>
+                <a href="https://gmusic-tawny.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-white">Launch Project ↗</a>
               </div>
-            </article>
+            </div>
+            <figure class="card-gmusic-figure">
+              <img src="/src/assets/gmusic-library.webp" alt="GMusic library with imported tracks, a playlist sidebar, and playback controls" width="1440" height="900" loading="lazy" decoding="async" />
+              <figcaption class="cs-preview-caption">GMusic on the web <span>Local library</span></figcaption>
+            </figure>
+          </article>
 
-            <article class="slot slot--ink" aria-labelledby="slot-03-title" data-reveal="up">
-              <span class="slot-pill">Deep Survey // 03</span>
-              <h3 id="slot-03-title" class="slot-title">Coming Soon</h3>
-              <p class="slot-desc">
-                Exploring experimental frontend interactions and component architecture. Deep space research slot.
-              </p>
-              <div class="slot-footer">
-                <span class="slot-status"><span class="slot-key">Status:</span> In Research</span>
-                <span class="slot-note">Non-interactive</span>
-              </div>
-            </article>
-          </div>
+          <article class="slot slot--ink" aria-labelledby="slot-03-title" data-reveal="up">
+            <span class="slot-pill">Deep Survey // 03</span>
+            <h3 id="slot-03-title" class="slot-title">Coming Soon</h3>
+            <p class="slot-desc">
+              Exploring experimental frontend interactions and component architecture. Deep space research slot.
+            </p>
+            <div class="slot-footer">
+              <span class="slot-status"><span class="slot-key">Status:</span> In Research</span>
+              <span class="slot-note">Non-interactive</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>

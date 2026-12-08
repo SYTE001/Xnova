@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         agencyOs: resolve(import.meta.dirname, 'agency-os.html'),
+        gmusic: resolve(import.meta.dirname, 'gmusic.html'),
       },
     },
   },

@@ -303,6 +303,8 @@ function initDrawer() {
   window.addEventListener('resize', () => {
     if (window.innerWidth > 1000 && isOpen()) setMenu(false);
   }, { passive: true });
+
+  doc.classList.add('js');
 }
 
 /* ------------------------------------------------------------------ *

@@ -14,6 +14,15 @@ Bringing TikTok Shop Agency Operations Into One Workspace.
 - **Ecosystem**: TikTok Shop E-Commerce
 - **Architecture**: Multi-tenant Web Application
 
+### [GMusic — Case Study](./gmusic.html)
+
+An offline-first personal music player for files you own, with playlists, a playback queue, and synchronized lyrics across web, PWA, and Windows desktop.
+
+- [Launch GMusic](https://gmusic-tawny.vercel.app/)
+- [GMusic source and architecture docs](https://github.com/SYTE001/Gmusic)
+
+The GMusic screenshots live in `src/assets/gmusic-*.webp`. They were captured from the running web app with sample audio and an imported timed LRC file.
+
 ---
 
 ## 🛠️ Stack & Capabilities
@@ -51,6 +60,8 @@ npm run build
 # Preview build locally
 npm run preview
 ```
+
+The production build includes the portfolio and both case studies at `/agency-os.html` and `/gmusic.html`.
 
 ---
 
