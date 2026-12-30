@@ -3849,3 +3849,69 @@ body.hero-pending.hero-stage-3 .hero-float {
 .footer-replay-btn:focus-visible {
   color: var(--ink);
 }
+
+/* Mission log: use the existing planet plate and keep product previews uncropped. */
+.mission-planet {
+  display: none;
+}
+@media (min-width: 1001px) {
+  .mission-planet {
+    display: block;
+    position: absolute;
+    right: 8%;
+    bottom: 0;
+    width: 15%;
+    height: auto;
+  }
+  #work .section-head-main {
+    padding-right: 24%;
+  }
+}
+#work :is(.card-featured, .card-gmusic) {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+  box-shadow: none;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+#work .card-featured-body {
+  padding: 0;
+  min-width: 0;
+}
+#work .card-featured-media {
+  min-height: 0;
+  max-height: none;
+  border: none;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  background: rgba(0,0,0,.05);
+}
+#work .card-featured-media img {
+  display: block;
+  height: auto;
+  object-fit: contain;
+  transform: none;
+  will-change: auto;
+}
+#work .card-gmusic-figure {
+  margin: 0;
+  border-width: 1px;
+}
+.mission-role {
+  font: 0.85rem/1.6 ui-monospace, monospace;
+}
+#work .card-actions .btn-white {
+  background: transparent;
+  color: var(--ink);
+  border: none;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+#work .card-actions .btn-white:hover {
+  text-decoration-thickness: 2px;
+}
+#work .card-actions .btn-white::before {
+  content: none;
+}
