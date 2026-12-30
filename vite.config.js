@@ -8,8 +8,10 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
-        agencyOs: resolve(import.meta.dirname, 'agency-os.html'),
-        gmusic: resolve(import.meta.dirname, 'gmusic.html'),
+        legacyAgency: resolve(import.meta.dirname, 'agency-os.html'),
+        legacyMusic: resolve(import.meta.dirname, 'gmusic.html'),
+        agencyOs: resolve(import.meta.dirname, 'agency-os/index.html'),
+        gmusic: resolve(import.meta.dirname, 'gmusic/index.html'),
       },
     },
   },

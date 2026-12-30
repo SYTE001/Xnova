@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/agency-os.html", "destination": "/agency-os/", "permanent": true },
+    { "source": "/gmusic.html", "destination": "/gmusic/", "permanent": true }
+  ],
+  "trailingSlash": true
+}

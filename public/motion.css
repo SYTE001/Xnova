@@ -1,0 +1,173 @@
+:root{--ease:cubic-bezier(.18,.78,.2,1);--sweep:cubic-bezier(.75,0,.18,1)}
+body{overflow-x:clip}
+.intro{display:none}
+h1>span,h1>span>span{display:block}
+nav.ready:before{content:"";position:absolute;background:white;inset:6px auto 6px 0;width:var(--w);transform:translateX(var(--x));border-radius:90px;box-shadow:0 1px 4px #0000000c;pointer-events:none}
+nav.ready a{position:relative}
+nav.ready a[aria-current]{background:transparent;box-shadow:none}
+nav{box-shadow:0 1px 1px #00000005}
+.hero{isolation:isolate;padding-block:clamp(82px,7.8vw,124px) clamp(105px,9vw,144px)}
+.hero p{max-width:475px}
+.hero h1{font-weight:460;letter-spacing:-.061em;line-height:1.015;font-size:clamp(3rem,6.74vw,6.3rem)}
+.cosmos{position:absolute;inset:0 calc(50% - 50vw);pointer-events:none;z-index:-1;overflow:clip}
+.body{position:absolute;aspect-ratio:1;width:min(20vw,318px);mix-blend-mode:multiply}
+.body div,.body b,.portrait b,.saturn b{display:block;width:100%;height:100%}
+.body b,.portrait b,.saturn b{background:url(orbit.webp) left center/200% 100% no-repeat}
+.astro b,.portrait b{background-position:right center}
+.planet{left:max(1.45%,50% - 765px);top:16%;width:min(18vw,273px)}
+.astro{right:max(1%,50% - 790px);top:35%;rotate:-9deg}
+.trail{width:min(25vw,390px);position:absolute;fill:var(--ink)}
+.trail path{stroke:#83858c;stroke-width:1.3;stroke-dasharray:5 6;fill:none}
+.west{top:34%;left:max(-2%,50% - 852px)}
+.east{top:8%;right:max(-2%,50% - 850px)}
+.roll{display:block;position:relative;overflow:hidden;line-height:24px}
+.roll:after{content:attr(data-text);position:absolute;inset:0;translate:0 110%;text-shadow:none;color:white}
+#work{border-radius:clamp(24px,4vw,70px) clamp(24px,4vw,70px) 0 0;padding-top:62px}
+#work .wrap{perspective:1400px}
+article{position:relative;transform-style:flat;border:1px solid #00000006;border-radius:22px;padding:clamp(24px,3vw,52px) clamp(24px,3vw,52px) 0;background:linear-gradient(155deg,#e8efff,#c2d6ff)}
+article+article{background:linear-gradient(150deg,#30313c,#111117);color:white}
+article+article span{color:#dedee6}
+article:first-child span{color:#41485c}
+article i{background:white;color:var(--ink)}
+article+article:hover i{background:#525361}
+.shot{box-shadow:0 10px 32px #02051f29,0 0 0 1px #ffffff25;transform-origin:center bottom;aspect-ratio:1.64}
+#about{align-items:center}
+.portrait,.saturn{width:clamp(150px,19vw,275px);aspect-ratio:1;mix-blend-mode:multiply}
+.portrait{transform:scaleX(-1) rotate(-12deg);margin:36px auto 0 8%}
+#contact{background:var(--ink);color:white;overflow:hidden;isolation:isolate;position:relative;padding-block:95px}
+#contact p{color:#c1c3cb}
+#contact h2{font-size:clamp(2.35rem,6vw,6.25rem);font-weight:450;letter-spacing:-.055em}
+#contact .btn{background:white;color:var(--ink)}
+.saturn{width:126px;margin:auto;mix-blend-mode:screen;filter:invert(1) grayscale(1)}
+#contact:before{content:'';position:absolute;inset:14% -4%;border:1px solid #ffffff20;border-radius:50%;transform:rotate(-12deg);z-index:-1}
+dialog{width:min(92%,780px);max-width:none;padding:0;max-height:90dvh;overscroll-behavior:contain}
+dialog .close{z-index:1;position:sticky;float:right;margin-right:16px;top:16px;background:white;box-shadow:0 3px 20px #0002}
+dialog .close:hover{background:#171820}
+dialog .cover{margin:0;background:#dbe6ff;display:flex;justify-content:center;padding:30px 12% 0;max-height:42vh;overflow:hidden;clear:none}
+#music .cover{background:#262731}
+dialog .cover img{width:100%;height:auto;align-self:flex-start;border-radius:9px 9px 0 0}
+dialog .info{padding:clamp(24px,4vw,44px)}
+dialog h2{margin-bottom:16px}
+dialog .close{margin-left:-60px}
+@media(max-width:850px){.hero p{max-width:400px}.astro{right:0}.planet{left:0}}
+@media(max-width:730px){
+.hero{padding:160px 0 80px}.hero h1{font-size:9.7vw}.hero p{max-width:91%}
+.planet{width:20vw;left:1%;top:16%}.astro{width:21vw;right:1%;top:13%}
+.trail{width:23vw}.west{top:23%}.east{top:5%}
+#work{padding-top:46px}#about{gap:18px}.portrait{width:90px;margin:0 6px 0 0}
+#contact{padding:65px 0}.saturn{width:95px}
+dialog .cover{padding:40px 8% 0}dialog .info{padding:22px 18px}dialog .info p{font-size:1rem}
+}
+@media(max-width:460px){.astro{top:17%;width:24vw}.planet{top:18%;width:22vw}.hero{padding-top:156px}.east{top:11%}.west{top:25%}.hero p{max-width:98%}}
+@media(max-width:365px){nav a{padding-inline:11px}.actions>.btn,.copy{padding-inline:15px}.hero h1{font-size:9.5vw}dialog .btn{padding-inline:14px}dialog a:last-child{font-size:.875rem}}
+@media(prefers-reduced-motion:no-preference){
+/* The real header mark travels from the centre to its resting position. */
+.opening .intro{display:grid;position:fixed;inset:0;z-index:30;overflow:hidden;place-items:center;color:#fff;background:#0d0f17;animation:curtain .76s 1.26s var(--sweep) both}
+.sky{position:relative;width:min(86vw,82vh,760px);aspect-ratio:1;animation:gather 1.08s both}
+.axis{position:absolute;inset:0;display:grid;align-items:center;transform:rotate(-36deg)}
+.axis+.axis{transform:rotate(54deg)}
+.track{width:100%;position:relative;aspect-ratio:10/3;border-radius:50%;border:1px solid #ffffff70}
+.track:before{content:"";position:absolute;inset:-7% -2%;border:1px solid #ffffff20;border-radius:50%}
+.track span{position:absolute;width:4.4%;aspect-ratio:1;offset-path:ellipse(50% 50% at 50% 50%);offset-rotate:0deg;background:radial-gradient(circle at 30% 24%,#fff 2%,#dadde4 22%,#7b818c 49%,#1f2230 78%);border-radius:50%;box-shadow:inset 0 0 0 1px #fff4;animation:orbitLap 1.08s cubic-bezier(.22,.46,.48,1) both}
+.axis+.axis span{animation-direction:reverse;width:3.2%}
+.track span+span{--start:50%;width:1.45%;background:white}
+@keyframes orbitLap{from{offset-distance:var(--start,0%)}to{offset-distance:calc(100% + var(--start,0%))}}
+@keyframes gather{
+ 0%{opacity:0;transform:scale(1.42) rotate(-70deg)}
+ 16%{opacity:1}
+ 42%{transform:scale(.93) rotate(-9deg);animation-timing-function:var(--sweep)}
+ 80%{opacity:1}
+ 100%{opacity:0;transform:scale(.105) rotate(0deg)}
+}
+@keyframes curtain{
+ 0%{clip-path:ellipse(110% 115% at 50% 28%)}
+ 100%{clip-path:ellipse(100% 40% at 50% -41%);visibility:hidden}
+}
+.opening header .brand{position:relative;mix-blend-mode:difference;z-index:31;pointer-events:none;transition:none;animation:dock .8s 1.26s cubic-bezier(.72,0,.18,1) both}
+.opening header .brand svg{flex:none;overflow:visible;rotate:0deg;transition:none;animation:lockMark 1.16s both}
+.opening .brand ellipse{stroke-dasharray:100;animation:ink .66s .19s var(--ease) both}
+.opening .brand ellipse+ellipse{animation-delay:.29s}
+.opening .word{display:flex;overflow:hidden;padding-right:.06em;margin-right:-.06em}
+.opening .word span{animation:letter .51s calc(.69s + var(--n)*.041s) var(--ease) both}
+@keyframes ink{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes lockMark{
+ 0%,42%{transform:translateX(var(--offset)) scale(.84)}
+ 58%{transform:translateX(var(--offset)) scale(1.08);animation-timing-function:var(--ease)}
+ 100%{transform:none}
+}
+@keyframes letter{from{opacity:0;transform:translateY(108%) rotate(8deg)}}
+@keyframes dock{
+ 0%{color:#fff;transform:translate(var(--cx),var(--cy)) scale(var(--magnify))}
+ 49%{color:#fff}
+ 69%,100%{color:white}
+ 100%{transform:none}
+}
+@keyframes rise{from{transform:translateY(128%) rotate(3deg)}}
+@keyframes enter{from{opacity:0;translate:0 24px}}
+@keyframes arrive{from{opacity:0;transform:translate(var(--dx),42px) scale(.55) rotate(var(--spin))}}
+.opening h1>span{clip-path:inset(-2% -4% -14%)}
+.opening h1>span>span{animation:rise .83s 1.61s var(--ease) both;transform-origin:left bottom}
+.opening h1>span+span>span{animation-delay:1.71s}
+.opening :is(.time,nav,.hello,.hero p,.actions,.trail){animation:enter .68s var(--delay,1.68s) var(--ease) both}
+.opening .hero p{--delay:1.81s}.opening .actions{--delay:1.9s}.opening .trail{--delay:1.85s}
+.planet{--dx:-58%;--spin:-30deg}.astro{--dx:62%;--spin:22deg}
+.opening .body{animation:arrive 1s 1.61s var(--ease) both}
+.opening .hello span,.hello:hover span{transform-origin:75% 85%;animation:wave .85s 1.92s ease-in-out both}
+.hello:hover span{animation-delay:0s}
+@keyframes wave{25%,65%{transform:rotate(15deg)}45%,85%{transform:rotate(-17deg)}}
+.body b,.saturn b,.portrait b{animation:float 7s ease-in-out infinite}
+.astro b{animation-duration:5.8s;animation-direction:reverse}
+@keyframes float{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -5%;rotate:4deg}}
+.body div{transition:transform .68s var(--ease)}
+nav.ready:before{transition:transform .42s var(--ease),width .35s var(--ease)}
+.brand svg{transition:rotate .6s var(--ease)}.brand:hover svg{rotate:90deg}
+.reveal{transition:opacity .6s ease,translate .78s var(--ease),scale .82s var(--ease)}
+.reveal.waiting:not(:focus-within){opacity:0;translate:0 38px;scale:.975}
+article+article,#about>div+div,#contact p{transition-delay:.08s}
+#contact .btn{transition:opacity .5s .13s,translate .6s .13s var(--ease),transform .24s,background .24s}
+.shot{transition:transform .55s var(--ease)}
+.shot img{transition:transform .65s var(--ease)}
+article i{transition:rotate .4s var(--ease),background .28s,color .28s}
+article:hover i{rotate:90deg}
+.btn,.copy{transition:transform .4s var(--ease),background .24s,scale .2s}
+.btn:active,.copy:active{scale:.96}
+.roll,.roll:after{transition:color .3s,translate .44s var(--ease),text-indent .4s}
+.roll{color:transparent;text-shadow:0 0 white;transition:text-shadow .46s var(--ease),color .32s}
+.btn:hover .roll{color:transparent;text-shadow:0 -27px white}
+.btn:hover .roll:after{translate:0 0}
+dialog[open]::backdrop{animation:fade .36s ease}
+dialog.closing::backdrop{opacity:0;transition:opacity .3s}
+@keyframes fade{from{opacity:0}}
+@supports(animation-timeline:view()){
+#about .portrait b{animation:drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+@keyframes drift{from{transform:translateY(16%) rotate(-12deg)}to{transform:translateY(-18%) rotate(14deg)}}
+}
+}
+@media(prefers-reduced-motion:reduce){.trail circle{display:none}.roll:after{display:none}}
+html{scrollbar-gutter:stable}
+.body b,.portrait b,.saturn b{filter:contrast(1.055)}
+.body{mix-blend-mode:normal}
+.planet b{mask-image:radial-gradient(ellipse 61% 60%,black 82%,transparent)}
+.astro b{mask-image:radial-gradient(ellipse 61% 60%,black 85%,transparent)}
+.trail{mask-image:linear-gradient(to bottom,transparent 12%,black 39%)}
+.east{mask-image:linear-gradient(to top,transparent 19%,black 49%)}
+article:first-child .shot img,#agency .cover img{padding-top:5%;background:#f7f8fc}
+@media(max-width:900px){.astro{right:2%;width:18vw}.planet{left:2.5%;width:17vw}}
+@media(max-width:730px){
+.cosmos{inset:0 -5.55%}
+.astro{width:min(22vw,114px);right:3%;top:14%}
+.planet{width:min(21vw,108px);left:3%;top:16%}
+.trail{display:none}
+nav{position:fixed;transition:top .4s var(--ease)}
+nav.scrolled{top:12px;box-shadow:0 4px 18px #0d0f1712}
+}
+@media(max-width:460px){.astro{top:17%}.planet{top:18%}}
+@media(max-width:355px){.astro,.planet{top:14%}.hero{padding-top:150px}}
+@media(prefers-reduced-motion:reduce){nav{transition:none}}
+@view-transition{navigation:auto}
+::view-transition{pointer-events:none}
+
+.brand .word{display:flex;padding-right:.06em;margin-right:-.06em}
+.opening:not(.placed) header .brand{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.opening:not(.placed) header .brand{visibility:visible}}
+html{background:white}

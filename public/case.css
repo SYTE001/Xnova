@@ -1,0 +1,61 @@
+@view-transition{navigation:auto}
+body{--paper:#e4edff;--surface:#c2d6ff;--ease:cubic-bezier(.2,.78,.2,1)}
+.gmusic{--paper:#353640;--surface:#121317}
+.inner{width:min(88%,1110px);margin:auto}
+header{display:grid;grid-template-columns:1fr auto 1fr}
+.brand{justify-self:start}
+header .btn{justify-self:end;padding:11px 22px}
+.back,.switch{background:var(--soft);border-radius:40px;padding:11px 22px}
+.back:hover{background:#ededed}
+.lead{text-align:center;padding:clamp(52px,6vw,92px) 0 60px}
+.lead>span,dt,.next span{font-size:.925rem;color:#666}
+h1{font-size:clamp(3.6rem,9vw,9rem);font-weight:500;line-height:1.02;margin:16px 0 22px}
+.lead p{font-size:clamp(1.12rem,1.65vw,1.55rem);letter-spacing:-.025em;max-width:31em;text-wrap:balance;margin:auto;line-height:1.38}
+.stage,.media{background:linear-gradient(135deg,var(--paper),var(--surface));border-radius:24px;padding:6% 12% 0;overflow:hidden}
+.stage{max-width:1240px}
+img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 10px 40px #0002}
+.stage img{border-radius:12px 12px 0 0}
+.agency-os .stage img{padding-top:5%;background:#f7f8fc}
+.facts,.story,.panel:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.facts{grid-template-columns:repeat(3,1fr);padding:45px 0;border-bottom:1px solid #ddd}
+dd{margin:5px 0 0;font-size:1.15rem;font-weight:500}
+.story{padding:clamp(72px,9vw,128px) 0}
+.story p:first-child{color:var(--ink);font-size:1.35rem;line-height:1.44;letter-spacing:-.02em}
+h2{font-size:clamp(2.35rem,4vw,3.5rem);text-wrap:balance;margin-bottom:18px}
+.showcase{text-align:center;background:#f7f7f7;padding:80px 0}
+.switch{display:inline-flex;background:#eaeaea;padding:5px;margin:8px 0 44px}
+.switch button{padding:9px 22px;border-radius:32px;font-weight:500}
+.switch button:hover{background:#ffffff77}
+.switch [aria-pressed=true]{background:white;box-shadow:0 1px 5px #0001}
+.panel:not([hidden]){text-align:left;align-items:center;grid-template-columns:55% 1fr}
+h3,.sample strong{font-size:clamp(1.65rem,2.5vw,2.2rem);letter-spacing:-.045em;line-height:1.12;margin-bottom:18px}
+.media{padding:7%;border-radius:18px}
+.gmusic .media{padding:0}
+.panel p,.sample dl,.story p:last-child{margin:0}
+.sample{background:white;border-radius:13px;padding:7%;box-shadow:0 10px 38px #26367116}
+.sample dl div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid #eee;padding:14px 0}
+.sample dd{margin:0;text-align:right;font-size:1rem}
+.next{display:block;text-align:center;color:white;background:var(--ink);padding:8vw 0}
+.next span{color:#c8c8ca}
+.next strong{font-size:clamp(3.2rem,7.5vw,7rem);font-weight:450;transition:transform .6s var(--ease)}
+.next:hover strong{transform:scale(1.04)}
+@media(prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes frame{from{opacity:0;clip-path:inset(0 6% 0 round 28px);transform:translateY(36px)}to{clip-path:inset(0 round 24px)}}
+.lead>* , .panel:not([hidden])>*{animation:rise .62s var(--ease) both}
+.lead h1,.panel:not([hidden])>div+div{animation-delay:.08s}
+.lead p{animation-delay:.16s}.stage{animation:frame .85s .17s var(--ease) both}
+@supports(animation-timeline:view()){
+.story,.showcase h2{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+}}
+@media(max-width:760px){
+header{grid-template-columns:auto 1fr auto;gap:5px}.brand{font-size:1.25rem;gap:4px}.brand svg{width:24px}
+header .btn,.back{font-size:.85rem;padding:10px 12px}.back{background:none;justify-self:center;padding-inline:3px}
+.lead{padding:54px 0 40px}.stage{padding:7% 6% 0;border-radius:14px}.stage img{border-radius:6px 6px 0 0}
+.facts,.story,.panel:not([hidden]){grid-template-columns:1fr;gap:20px}
+.facts{padding:30px 0}.facts div{display:flex;justify-content:space-between;gap:14px}.facts dd{margin:0;font-size:1rem;text-align:right}
+.showcase{padding:60px 0}.switch{width:100%;margin-bottom:25px}.switch button{font-size:.875rem;padding:10px 0;flex:1}.story h2{margin:0}.story p:first-child{font-size:1.2rem}.panel p,.story p,.showcase p{font-size:1rem}
+.sample dl div{flex-wrap:wrap;gap:4px}.sample dd,.sample dt{font-size:.875rem}.next{padding:65px 0}
+}
+@media(max-width:355px){.brand svg{display:none}.switch button{font-size:.81rem}.sample{padding:5%}.media{padding:5%}}
+::view-transition{pointer-events:none}
