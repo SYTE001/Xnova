@@ -3915,3 +3915,25 @@ body.hero-pending.hero-stage-3 .hero-float {
 #work .card-actions .btn-white::before {
   content: none;
 }
+
+/* Fit the longest display word and mission labels on narrow phones. */
+@media (max-width: 400px) {
+  #skills-title {
+    font-size: min(2.1rem, 8vw);
+  }
+  .section-head, .section-head-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cs-gmusic .cs-hero-section .cs-sec-kicker {
+    text-wrap: balance;
+  }
+  .card-gmusic-figure .cs-preview-caption {
+    padding-inline: 0.75rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+  }
+  .slot-footer {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
