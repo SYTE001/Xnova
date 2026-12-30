@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GMusic Case Study | Alif Bayu Y.</title>
-  <meta name="description" content="How GMusic brings a local music library, synchronized lyrics, and offline playback to the web and Windows desktop." />
+  <title>GMusic Native — Rust &amp; Slint | Alif Bayu Y.</title>
+  <meta name="description" content="Building an offline Windows player with Rust, Slint and SQLite. Explore the Notch Island, timed lyrics and early playback measurements." />
   <meta name="author" content="Alif Bayu Y." />
   <meta name="theme-color" content="#DADADA" />
   <link rel="stylesheet" href="/src/styles/main.css" />
@@ -54,9 +54,9 @@
       </nav>
 
       <section class="cs-hero-section" aria-labelledby="cs-main-heading">
-        <span class="cs-sec-kicker">Mission Log // 02</span>
+        <span class="cs-sec-kicker">Mission Log // 02 · Native 2.0.0 RC</span>
         <h1 id="cs-main-heading" class="hero-headline font-display display-extruded cs-title">GMusic</h1>
-        <p class="cs-lead-desc">An offline-first personal music player designed around music ownership, synchronized lyrics, and a seamless listening experience across web and desktop.</p>
+        <p class="cs-lead-desc">I built a native Windows player for the music on my drive. It follows the same song from the full library to a compact strip above my work.</p>
         <dl class="cs-specs-grid">
           <div class="cs-spec-item">
             <dt class="cs-spec-label">Category</dt>
@@ -64,15 +64,15 @@
           </div>
           <div class="cs-spec-item">
             <dt class="cs-spec-label">Role</dt>
-            <dd class="cs-spec-val">Product Design &amp; Full-Stack Development</dd>
+            <dd class="cs-spec-val">Product design &amp; Rust development</dd>
           </div>
           <div class="cs-spec-item">
             <dt class="cs-spec-label">Platform</dt>
-            <dd class="cs-spec-val">Web, PWA &amp; Windows Desktop</dd>
+            <dd class="cs-spec-val">Windows x64</dd>
           </div>
         </dl>
         <div class="cs-cta-group">
-          <a href="https://gmusic-tawny.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-ink">Launch Project ↗</a>
+          <a href="https://github.com/SYTE001/Gmusic/tree/dev/native-v2/native" target="_blank" rel="noopener noreferrer" class="btn btn-ink">Native Source ↗</a>
           <a href="#interface" class="btn btn-white">View the Interface ↓</a>
         </div>
       </section>
@@ -82,9 +82,8 @@
           <span class="cs-sec-kicker">Project Overview</span>
           <h2 id="overview-title" class="cs-sec-title font-display">For the music you own</h2>
         </div>
-        <p class="cs-sec-lead">A folder of audio files gives listeners control over their collection. Finding the next track, keeping a queue, and following lyrics still takes a player built for that library.</p>
-        <p class="cs-sec-text">GMusic starts with the files on the device. Listeners can import a collection and start playing without a network connection or an account. The interface keeps the library and queue within reach, then gives lyrics their own listening view.</p>
-        <p class="cs-sec-text">The same design treats file availability as something the listener can see. A track can use a retained file, a stored copy, or a cloud copy. If its original file is out of reach, GMusic shows a recovery path through relinking or re-import.</p>
+        <p class="cs-sec-lead">Choosing an album needs space. Skipping a track while working takes one button.</p>
+        <p class="cs-sec-text">I designed three views around that difference. The library puts albums, artists and playlists together. Now Playing gives artwork and lyrics room. With the window minimized, the optional Notch Island keeps playback controls within reach.</p>
       </section>
 
       <section id="interface" class="cs-section-block" aria-labelledby="interface-title">
@@ -94,68 +93,73 @@
         </div>
         <div class="gmusic-gallery">
           <figure class="cs-preview-showcase gmusic-gallery-lead">
-            <img src="/src/assets/gmusic-library.webp" alt="GMusic library with imported tracks, a playlist sidebar, and playback controls" width="1440" height="900" loading="lazy" decoding="async" />
-            <figcaption class="cs-preview-caption">Local library <span>Web app with sample audio</span></figcaption>
+            <img src="/src/assets/gmusic-native-library.png" alt="GMusic Native Songs view with five sample tracks and playback controls" width="1120" height="700" loading="lazy" decoding="async" />
+            <figcaption class="cs-preview-caption">Local library <span>Windows preview</span></figcaption>
           </figure>
           <figure class="cs-preview-showcase">
-            <img src="/src/assets/gmusic-queue.webp" alt="GMusic queue panel beside the local library with tracks listed in playback order" width="1440" height="900" loading="lazy" decoding="async" />
-            <figcaption class="cs-preview-caption">Playback queue</figcaption>
+            <img src="/src/assets/gmusic-native-island.png" alt="Expanded Notch Island playing Quiet City" width="340" height="126" loading="lazy" decoding="async" style="max-width:340px;height:auto;margin-inline:auto" />
+            <figcaption class="cs-preview-caption">Notch Island <span>Expanded</span></figcaption>
           </figure>
-          <figure class="cs-preview-showcase">
-            <img src="/src/assets/gmusic-lyrics.webp" alt="GMusic lyrics view with timed text beside the now-playing controls" width="1440" height="900" loading="lazy" decoding="async" />
-            <figcaption class="cs-preview-caption">Synchronized lyrics <span>Imported sample LRC</span></figcaption>
-          </figure>
+          <p class="cs-sec-text">The Island shares the queue and playhead with the main window. Seek here, then reopen Now Playing and the lyrics follow the new position.</p>
         </div>
       </section>
 
       <section class="cs-section-block" aria-labelledby="features-title">
         <h2 id="features-title" class="cs-sec-title font-display">Library, playback &amp; lyrics</h2>
         <div class="gmusic-detail">
-          <h3>Local library &amp; playlists</h3>
-          <p class="cs-sec-text">Import individual files or whole folders. GMusic reads embedded metadata locally, falls back to filenames where needed, and checks for duplicates. Listeners can search their collection, like tracks, and create or reorder playlists.</p>
+          <h3>Local library</h3>
+          <p class="cs-sec-text">Import tracks and play offline without an account. Edit metadata, customize artwork or relink a missing file from the Broken view.</p>
         </div>
         <div class="gmusic-detail">
-          <h3>Playback engine &amp; queue</h3>
-          <p class="cs-sec-text">One shared <code>HTMLAudioElement</code> provides the clock for progress and lyrics. The queue supports Play Next, drag and keyboard reordering, shuffle, and repeat. GMusic saves the queue and playback position so the session can resume after a reload.</p>
+          <h3>Resume playback</h3>
+          <p class="cs-sec-text">Restore the queue and listening position, control playback with Windows media keys or set a sleep timer.</p>
         </div>
         <div class="gmusic-detail">
-          <h3>Line-synced &amp; word-by-word lyrics</h3>
-          <p class="cs-sec-text">GMusic can look up lyrics online or import an <code>.lrc</code> or <code>.txt</code> file. Timestamped lines follow playback, and individual words highlight when the source provides word timings. Plain text stays readable, and an offset control lets listeners correct timing.</p>
+          <h3>Lyrics that follow the recording</h3>
+          <p class="cs-sec-text">Tap a timed line to seek. Word timings drive progressive highlights across wrapped lines. For a recording that starts a little later, adjust the offset for that song.</p>
         </div>
       </section>
 
       <section id="architecture" class="cs-section-block" aria-labelledby="architecture-title">
         <div class="cs-section-header">
-          <span class="cs-sec-kicker">Technical Stack &amp; Implementation</span>
-          <h2 id="architecture-title" class="cs-sec-title font-display">Local by default</h2>
-        </div>
-        <p class="cs-sec-lead">React, TypeScript, and Tailwind CSS make up the interface. Zustand manages app state, while shared services handle imports, audio, and lyrics behind browser and native platform interfaces.</p>
-        <div class="gmusic-detail">
-          <h3>Offline-first storage</h3>
-          <p class="cs-sec-text">IndexedDB stores the browser library, playlists, lyrics, preferences, and any audio copies kept by the app. Playback checks local sources before cloud fallback. On the web, that means a file from the current session, a stored copy, or a retained file handle with access.</p>
+          <span class="cs-sec-kicker">Architecture // Windows x64</span>
+          <h2 id="architecture-title" class="cs-sec-title font-display">Rust, Slint &amp; SQLite</h2>
         </div>
         <div class="gmusic-detail">
-          <h3>Optional cloud synchronization</h3>
-          <p class="cs-sec-text">With cloud sync enabled, Supabase holds per-user library metadata and private Cloudflare R2 storage holds synced audio and artwork. A Cloudflare Worker issues short-lived signed URLs when a cloud file is needed.</p>
+          <h3>One playback engine</h3>
+          <p class="cs-sec-text">Rust owns playback across the dock, full player, Island and Windows media controls. SQLite stores the library locally. Background workers save changes and handle provider requests.</p>
         </div>
         <div class="gmusic-detail">
-          <h3>Web &amp; installable PWA</h3>
-          <p class="cs-sec-text">The browser version can run in a tab or be installed as a PWA. Its service worker caches the app shell. Offline audio comes from files the browser can still access and copies stored by the app.</p>
+          <h3>Regular Glass</h3>
+          <p class="cs-sec-text">Slint draws the interface without WebView2. In dark mode, an OpenGL pass refracts the page behind the sidebar and dock before text and icons are drawn. A static software fallback supports machines without compatible graphics drivers.</p>
+        </div>
+      </section>
+
+      <section id="performance" class="cs-section-block" aria-labelledby="performance-title">
+        <div class="cs-section-header">
+          <span class="cs-sec-kicker">Flight log // 19 Dec 2026</span>
+          <h2 id="performance-title" class="cs-sec-title font-display">Early preview measurements</h2>
+        </div>
+        <p class="cs-sec-lead">Build d90b617 used the Slint software renderer on Windows 11, Core i5-6300U, Intel HD 520 and 8 GB RAM. These measurements predate Regular Glass.</p>
+        <div class="gmusic-detail">
+          <h3>163 ms · first window</h3>
+          <p class="cs-sec-text">Median time to a visible window across three warm launches (778, 160 and 163 ms). Library readiness and audio startup are excluded.</p>
         </div>
         <div class="gmusic-detail">
-          <h3>Windows desktop</h3>
-          <p class="cs-sec-text">Tauri hosts the shared interface in WebView2 and supplies native file and folder dialogs. The Windows app can play from imported file paths and uses SQLite for native library persistence.</p>
+          <h3>39.96 MiB · 0.717% CPU</h3>
+          <p class="cs-sec-text">Mean working set and mean CPU across all four logical processors during 60 seconds of silent PCM playback. The test tracked resource use and playback progress. Audio quality was outside its scope.</p>
         </div>
+        <a class="link-text" href="https://github.com/SYTE001/Gmusic/blob/dev/native-v2/native/PERFORMANCE.md">Read the benchmark report ↗</a>
       </section>
 
       <div class="cs-deploy-card">
         <div class="cs-deploy-info">
-          <h3 class="font-display">Try GMusic</h3>
-          <p>Open the web player and import an audio file from your device.</p>
+          <h3 class="font-display">GMusic Native 2.0.0</h3>
+          <p>Windows x64 release candidate. Review the build notes or try the separate web player.</p>
         </div>
         <div class="cs-cta-group">
-          <a href="https://gmusic-tawny.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-ink">Launch Project ↗</a>
-          <a href="https://github.com/SYTE001/Gmusic" target="_blank" rel="noopener noreferrer" class="btn btn-white">View Source ↗</a>
+          <a href="https://gmusic-tawny.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-ink">Web Player ↗</a>
+          <a href="https://github.com/SYTE001/Gmusic/blob/dev/native-v2/native/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer" class="btn btn-white">Release Notes ↗</a>
         </div>
       </div>
 
